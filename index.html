@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111724"><title>FormaKim — Lighting Studio II</title><link rel="stylesheet" href="./assets/index.css?v=9ba45254f1c6"></head>
+<body>
+<header class="header"><a class="brand" href="index.html" aria-label="FormaKim Lighting Studio"><img src="./assets/FK-logo.png?v=8ca22663f151" alt="FormaKim" width="1741" height="254"><span class="divider" aria-hidden="true"></span><span class="product">LIGHTING STUDIO</span></a><div class="header-actions"><label class="language-control" for="language"><span>Language:</span><select id="language" class="language-select" aria-label="언어 / Language" data-i18n-ignore><option value="ko">한국어</option><option value="en">English</option></select></label><span class="local-label">OFFLINE STUDIO</span><button class="quiet" id="helpButton"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4 2.83q-1 .4-1 2.17m0 3h.01"/></svg>사용 안내</button><button class="primary" id="saveTop"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>PNG 저장</button></div></header>
+<main>
+<section class="workspace">
+ <div class="intro"><div><p class="eyebrow">Light. Shape. Atmosphere.</p><h1>상상한 빛을, 이미지로.</h1><p>프리셋으로 시작하고, 나만의 조명 레퍼런스를 만드세요.</p></div><button class="quiet reset" id="reset"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .7 6"/></svg>초기화</button></div>
+ <div id="subjectTabs" class="scene-tabs segmented" role="group" aria-label="피사체 형태">
+<button data-shape="sphere" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM6 10a7 7 0 0 1 5-5"/></svg><span>구체</span><small>Sphere</small></button>
+<button data-shape="bottle" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 2h4v6c0 3 4 3 4 7v7H6v-7c0-4 4-4 4-7ZM10 5h4"/></svg><span>제품</span><small>Product</small></button>
+<button data-shape="bust" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21c0-8 16-8 16 0"/></svg><span>인물</span><small>Portrait</small></button>
+</div>
+ <section id="productTools" hidden aria-label="제품 설정">
+  <div class="product-row">
+   <div id="productTabs" class="segmented" role="group" aria-label="제품 형태">
+    <button data-product="bottle"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 2h4v6c0 3 4 3 4 7v7H6v-7c0-4 4-4 4-7ZM10 5h4"/></svg>병</button>
+    <button data-product="tube"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h14l-3 16H8L5 2zm.6 3h12.8M8 18v4h8v-4"/></svg>튜브</button>
+    <button data-product="box"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l6-3h10v17l-6 3H4V5h10v17M14 5l6-3"/></svg>직육면체</button>
+   </div>
+   <label class="product-label" title="라벨을 켜면 저장한 PNG에도 표시됩니다."><input id="productLabel" type="checkbox">앞뒤 라벨</label>
+  </div>
+  <div class="product-row sizing"><div id="productScale"></div><button class="quiet" id="productRatioToggle" aria-expanded="false" aria-controls="productRatios">비율 조절</button><button class="quiet" id="resetProductSize">크기 초기화</button></div>
+  <div id="productRatios" hidden></div>
+ </section>
+ <div class="stage"><div class="stage-top"><span id="sceneLabel" data-i18n-ignore>소프트 스튜디오</span><span class="tag">LIVE PREVIEW</span><button id="rigToggle" class="quiet" aria-controls="rigPanel" aria-expanded="true"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>조명 배치도</button></div><div class="stage-content"><div class="viewport" id="stage"><div id="canvasWrap"><canvas id="preview" tabindex="0" aria-label="조명 레퍼런스. 드래그로 시점 회전, 스크롤로 확대, 방향키로 회전"></canvas></div><div id="error" hidden role="alert"></div></div><section id="rigPanel" aria-label="3D 조명 배치도">
+  <div class="rig-header"><strong>LIGHT MAP</strong><div class="segmented"><button id="rigHome" title="입체 시점 초기화" aria-pressed="true">3D</button><button id="rigTop" aria-pressed="false">평면</button></div></div>
+  <div id="rigDrawing"><svg id="rigMap" viewBox="0 0 240 212" tabindex="0" role="img" aria-label="조명 드래그로 이동, 빈 곳 드래그 또는 방향키로 배치도 회전"></svg></div>
+  <div class="rig-info"><div id="rigKeys"></div><div id="rigReadout" data-i18n-ignore></div><small><span>카메라 기준 · 번호를 끌어 조명 이동</span> <span>빈 곳을 끌어 배치도 회전</span></small></div>
+ </section></div><div class="stage-bottom"><span id="viewLabel">정면 · 19°</span><span class="gesture">드래그 회전 <span class="dot">·</span> 스크롤 확대</span></div></div>
+ <div class="view-toolbar"><div class="angles segmented" id="views"><button data-view="front">정면</button><button data-view="quarter">45도</button><button data-view="side">측면</button><button data-view="back" hidden>후면</button><button data-view="top">위에서</button></div><button id="resetView" class="quiet">기본 시점 ↺</button></div>
+ <section class="preset-section" id="library"><div class="section-heading"><div><p class="eyebrow">LIGHTING PRESETS</p><h2>빛의 분위기를 골라보세요.</h2></div><button id="savePreset" class="quiet">＋ 내 프리셋 저장</button></div><div class="segmented filters" id="filters" role="group" aria-label="프리셋 분류"><button data-filter="all" aria-pressed="true">전체</button><button data-filter="product">제품</button><button data-filter="portrait">인물</button><button data-filter="studio">스튜디오</button><button data-filter="mine">내 프리셋</button></div><div id="presetGrid" class="preset-grid"></div><p class="hint">프리셋은 조명과 배경을 설정합니다. 선택한 피사체 · 시점 · 출력 크기는 유지됩니다.</p><form id="presetForm" hidden><label for="presetName">프리셋 이름</label><input id="presetName" maxlength="40" placeholder="예: 부드러운 오후빛" required><button class="primary" type="submit">저장</button><button type="button" id="cancelPreset" class="quiet">취소</button></form></section>
+ <section class="prompt-card" id="promptPanel">
+  <div class="section-heading"><div><p class="eyebrow">LIGHTING PROMPT / EN</p><h2>라이팅 프롬프트</h2></div><button id="copyPrompt" class="secondary">프롬프트 복사 <span>↗</span></button></div>
+  <label class="hint" for="lightingPrompt">현재 조명 설정에서 자동 생성</label>
+  <textarea id="lightingPrompt" lang="en" readonly aria-describedby="promptHint"></textarea>
+  <p class="hint" id="promptHint">카메라 기준 빛의 방향 · 색온도 또는 HEX 색상 · 상대 밝기 · 그림자를 반영합니다. 피사체, 재질, 화풍은 포함하지 않습니다.</p></section>
+ <footer><span>FormaKim — A space for visual experiments.</span><span>OFFLINE READY / PNG REFERENCE</span></footer>
+</section>
+<aside class="inspector" id="inspector" aria-label="장면 설정">
+ <div class="inspector-heading"><div><h2>장면 설정</h2><span id="editStatus">PRESET</span></div>
+  <button id="undo" class="quiet" type="button" title="되돌리기 (Ctrl+Z / ⌘Z)" aria-keyshortcuts="Control+z Meta+z" disabled><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l-5 5 5 5M3 10h11q7 0 7 8"/></svg>되돌리기</button>
+ </div>
+ <section class="panel" id="subjectPanel"><div class="section-heading"><h3><span>01</span> 피사체</h3></div><div id="subjectControls"></div><p class="hint">제품의 크기와 앞뒤 라벨은 미리보기 위에서 조절합니다.</p></section>
+ <section class="panel" id="lightingPanel"><div class="section-heading"><h3><span>02</span> 조명</h3><button class="quiet small" id="resetLight">선택광 초기화</button></div><div class="segmented light-tabs" id="lightTabs"></div><div class="switch-row"><label for="lightEnabled"><span id="selectedLightName">메인광 켜기</span></label><input type="checkbox" id="lightEnabled"></div><div class="switch-row"><label for="lightShadow">이 조명의 그림자 만들기</label><input type="checkbox" id="lightShadow"></div><button id="alignHalo" class="export secondary" hidden>현재 시점 뒤로 후광 배치</button><div class="light-type-control"><label class="control-label" for="lightType">광 종류</label><select id="lightType"><option value="basic">기본광</option><option value="sun">자연광 · 햇빛</option><option value="softbox">소프트박스</option><option value="spot">핀 라이트 · 스포트</option><option value="octabox">대형 옥타박스</option><option value="strip">스트립 소프트박스</option><option value="panel">소프트박스 + 확산 패널</option></select><p id="lightTypeHint" class="hint"></p><div id="beamControls" hidden></div></div><div class="light-color-mode"><label class="control-label" for="lightColorMode">빛 색상 방식</label><select id="lightColorMode"><option value="temperature">색온도 · Kelvin</option><option value="hex">직접 색상 · HEX</option></select></div><div id="temperatureControls"></div><div id="hexControls" hidden><label class="control-label" for="lightHex">조명 색상 · HEX</label><div class="light-color-inputs"><input type="color" id="lightColor" aria-label="조명 컬러 피커"><input type="text" id="lightHex" maxlength="7" placeholder="#FFFFFF" spellcheck="false" autocomplete="off" aria-describedby="hexHint"></div><p class="hint" id="hexHint">컬러 피커 또는 HEX 입력 후 Enter · 모드를 바꿔도 각 값은 유지됩니다.</p></div><div id="lightControls"></div><p class="hint">방향은 장면 기준입니다. 시점을 돌려도 조명은 고정됩니다.</p></section>
+ <section class="panel" id="shadowsPanel"><div class="section-heading"><h3><span>03</span> 그림자</h3><input id="shadows" type="checkbox" aria-label="그림자 켜기"></div><div class="switch-row"><label for="softShadow">그림자 풀림 · 선택한 조명</label><input id="softShadow" type="checkbox"></div><div id="shadowControls"></div><p class="hint" id="shadowHint"></p></section>
+ <section class="panel" id="reflectionPanel"><div class="section-heading"><h3><span>04</span> 바닥 반사</h3><input id="reflectionEnabled" type="checkbox" aria-label="바닥 반사 켜기"></div><div id="reflectionControls"></div><p class="hint">피사체가 바닥에 거울처럼 비치는 정도입니다. 그림자와 독립적으로 켜고 끌 수 있습니다. 표면 광택은 피사체 설정에서 조절합니다.</p></section>
+ <section class="panel" id="environmentPanel"><div class="section-heading"><h3><span>05</span> 환경</h3></div><div id="environmentControls"></div><div class="switch-row"><label for="highlightProtection">하이라이트 보호</label><input type="checkbox" id="highlightProtection"></div><details><summary>배경 세부 설정</summary><div id="advancedControls"></div></details></section>
+ <section class="panel" id="exportPanel"><div class="section-heading"><h3><span>06</span> 이미지 저장</h3><span class="badge">PNG</span></div><div class="export-fields"><label>화면 비율<select id="aspect"><option value="1">1:1 정사각형</option><option value="1.7777777778">16:9 가로</option><option value="0.75">3:4 세로</option><option value="0.5625">9:16 세로</option></select></label><label>긴 변 해상도<select id="resolution"><option value="1024">1024 px</option><option value="2048">2048 px</option><option value="4096">4096 px</option></select></label></div><button id="save" class="export primary">PNG 이미지 저장 <span id="exportSize"></span></button><button id="copy" class="export secondary">이미지 클립보드 복사 <span>↗</span></button><p class="hint">UI 없이 장면만 저장 · 불투명 배경<br>S 저장 · R 초기화 / 설정은 이 브라우저에 자동 저장됩니다.</p></section>
+ 
+</aside>
+</main>
+<dialog id="helpDialog" aria-labelledby="helpTitle" data-i18n-ignore>
+ <div class="dialog-heading"><h2 id="helpTitle"></h2><button class="quiet" id="helpClose" type="button" autofocus></button></div>
+ <nav class="tour-menu"></nav><ol class="help-list"></ol><p id="practiceNote"></p><p class="hint" id="offlineNote"></p>
+</dialog>
+<div id="studioTour" data-i18n-ignore hidden>
+ <div class="tour-shield"></div><div class="tour-ring"></div>
+ <section class="tour-card" role="dialog" aria-labelledby="tourTitle" aria-describedby="tourText">
+  <div class="tour-bar"><span id="tourStep"></span><button id="tourLanguage"></button><button id="tourSkip"></button></div>
+  <div id="tourChapter" hidden><span></span><button id="tourJump"></button></div>
+  <div aria-live="polite" aria-atomic="true"><h2 id="tourTitle"></h2><p id="tourText"></p></div>
+  <button id="tourFull" class="secondary" hidden></button>
+  <div class="tour-bar"><span id="tourDots" aria-hidden="true"></span><button id="tourPrev"></button><button class="primary" id="tourNext"></button></div>
+ </section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div><script src="./assets/index.js?v=e9353fcfd661"></script></body></html>
